@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA — High Performance Web Studio & WebGL Experiences</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lenis Smooth Scroll CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.9/dist/lenis.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="cursor-follower" id="cursorFollower"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Quick Floating Inquiry Button -->
+  <button class="floating-cta magnetic-btn" id="openDrawerBtn">
+    <span class="pulse-dot"></span>⚡ Quick Hire
+  </button>
+
+  <!-- Side Inquiry Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="side-drawer" id="sideDrawer">
+    <button class="close-drawer" id="closeDrawerBtn">&times;</button>
+    <div class="drawer-content">
+      <span class="section-tag">EXPRESS BOOKING</span>
+      <h3>Direct Project Requirement</h3>
+      <p>Need a fast, custom quote for your project on Fiverr?</p>
+      <form id="quickForm">
+        <div class="input-field">
+          <input type="text" placeholder="Your Name or Fiverr Username" required>
+        </div>
+        <div class="input-field">
+          <input type="email" placeholder="Your Email Address" required>
+        </div>
+        <div class="input-field">
+          <select required>
+            <option value="">Target Budget</option>
+            <option>$150 - $300 (Basic Landing)</option>
+            <option>$300 - $700 (Full Site / WebGL)</option>
+            <option>$1000+ (Custom Interactive App)</option>
+          </select>
+        </div>
+        <div class="input-field">
+          <textarea rows="3" placeholder="Brief project summary..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width hover-glow">Send Direct Inquiry →</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-logo hover-magnetic">NOVA<span class="dot">.</span></div>
+    <div class="nav-links">
+      <a href="#services" class="nav-item">Services</a>
+      <a href="#techstack" class="nav-item">Tech Stack</a>
+      <a href="#work" class="nav-item">Work</a>
+      <a href="#packages" class="nav-item">Packages</a>
+      <a href="#pricing" class="nav-item">Estimator</a>
+      <a href="#contact" class="btn-primary nav-btn hover-glow">Start Project</a>
+    </div>
+    <div class="nav-controls">
+      <select id="currencySelect" class="currency-dropdown">
+        <option value="USD" selected>$ USD</option>
+        <option value="EUR">€ EUR</option>
+        <option value="GBP">£ GBP</option>
+      </select>
+      <button class="theme-toggle" id="themeToggleBtn">☀️</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-content">
+      <div class="badge-pill gsap-hero">
+        <span class="status-dot"></span> Available for Freelance Hire on Fiverr
+      </div>
+      <h1 class="hero-title">
+        <span class="line-inner gsap-hero">We craft digital</span>
+        <span class="line-inner gsap-hero highlight-text">experiences that convert</span>
+      </h1>
+      <p class="hero-subtext gsap-hero">
+        High-end 3D WebGL interfaces, custom frontend architecture, and conversion-focused UI/UX design for visionary brands.
+      </p>
+      <div class="hero-cta-group gsap-hero">
+        <a href="#contact" class="btn-primary hover-glow">Book a Discovery Call →</a>
+        <a href="#packages" class="btn-secondary">View Gig Packages</a>
+      </div>
+      <div class="hero-meta gsap-hero">
+        <div><small>Specialization</small><p>Interactive WebGL & React/JS</p></div>
+        <div><small>Avg. Delivery</small><p>7 - 14 Business Days</p></div>
+        <div><small>Client Rating</small><p>5.0 ★★★★★ (40+ Reviews)</p></div>
+      </div>
+    </div>
+    <div class="scroll-hint gsap-hero">scroll<span></span></div>
+  </section>
+
+  <!-- Key Metrics (Counter) -->
+  <section id="impact" class="metrics-section">
+    <div class="metric-card gsap-reveal">
+      <h3 class="counter" data-target="150">+0%</h3>
+      <p>Average Conversion Lift</p>
+    </div>
+    <div class="metric-card gsap-reveal">
+      <h3 class="counter" data-target="45">-0%</h3>
+      <p>Faster Page Load Speeds</p>
+    </div>
+    <div class="metric-card gsap-reveal">
+      <h3 class="counter" data-target="60">0 FPS</h3>
+      <p>Silky Smooth WebGL Motion</p>
+    </div>
+    <div class="metric-card gsap-reveal">
+      <h3 class="counter" data-target="100">0%</h3>
+      <p>On-Time Delivery Guarantee</p>
+    </div>
+  </section>
+
+  <!-- Interactive Tech Stack Badges Section -->
+  <section id="techstack" class="techstack-section">
+    <div class="section-tag gsap-reveal">ENGINEERING SPECS</div>
+    <h2 class="section-title gsap-reveal">Modern Production Tech Stack</h2>
+    <div class="tech-grid">
+      <div class="tech-badge gsap-reveal"><span>HTML5</span> Modern Semantic Markup</div>
+      <div class="tech-badge gsap-reveal"><span>CSS3 / SCSS</span> Flexbox, Grid, Animations</div>
+      <div class="tech-badge gsap-reveal"><span>JavaScript (ES6+)</span> Modular Clean Code</div>
+      <div class="tech-badge gsap-reveal"><span>Three.js</span> 3D Canvas & WebGL Shaders</div>
+      <div class="tech-badge gsap-reveal"><span>GSAP & Motion</span> Physics & Smooth Motion</div>
+      <div class="tech-badge gsap-reveal"><span>Performance</span> 90+ Google Lighthouse Score</div>
+    </div>
+  </section>
+
+  <!-- Services Offered Section -->
+  <section id="services" class="services-section">
+    <div class="section-tag gsap-reveal">CAPABILITIES</div>
+    <h2 class="section-title gsap-reveal">End-to-End Digital Production</h2>
+    
+    <div class="services-grid">
+      <div class="service-card gsap-reveal">
+        <div class="service-icon">01</div>
+        <h3>Interactive 3D & WebGL</h3>
+        <p>Custom Three.js canvas environments, dynamic shader effects, 360° product viewers, and GPU-accelerated motion.</p>
+        <ul class="service-list">
+          <li>Three.js / WebGL Custom Shaders</li>
+          <li>Interactive Product Configurators</li>
+          <li>60fps Micro-interactions</li>
+        </ul>
+      </div>
+
+      <div class="service-card gsap-reveal">
+        <div class="service-icon">02</div>
+        <h3>Frontend Engineering</h3>
+        <p>Pixel-perfect implementation using semantic HTML5, modern CSS3, modular JavaScript (ES6+), and clean architecture.</p>
+        <ul class="service-list">
+          <li>Responsive Across 320px - 4K</li>
+          <li>Cross-Browser & Device Compatibility</li>
+          <li>SEO & Performance Optimization</li>
+        </ul>
+      </div>
+
+      <div class="service-card gsap-reveal">
+        <div class="service-icon">03</div>
+        <h3>Conversion UI/UX Design</h3>
+        <p>Data-driven interfaces built to reduce drop-offs, increase average order value, and elevate brand authority.</p>
+        <ul class="service-list">
+          <li>Figma to HTML/CSS Precision</li>
+          <li>Design Systems & Components</li>
+          <li>UX Wireframing & Prototyping</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase Works with Filter -->
+  <section id="work" class="showcase">
+    <div class="section-header gsap-reveal">
+      <div>
+        <div class="section-tag">PORTFOLIO</div>
+        <h2 class="section-title">Selected Case Studies</h2>
+      </div>
+      <div class="filter-btns">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="3d">3D / WebGL</button>
+        <button class="filter-btn" data-filter="ecom">E-Commerce</button>
+        <button class="filter-btn" data-filter="app">SaaS / Web App</button>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="tilt-card gsap-reveal" data-category="3d" data-tilt data-tilt-max="15" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
+        <div class="tilt-inner">
+          <span class="card-num">01 / 3D & WebGL</span>
+          <h3>AURA — Immersive Catalogue</h3>
+          <p>Real-time 3D product viewer featuring instant texture updates and live lighting controls.</p>
+          <button class="open-modal-btn" data-project="aura">View Case Study →</button>
+        </div>
+      </div>
+
+      <div class="tilt-card gsap-reveal" data-category="ecom" data-tilt data-tilt-max="15" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
+        <div class="tilt-inner">
+          <span class="card-num">02 / E-Commerce</span>
+          <h3>KINETIC — Luxury Fashion</h3>
+          <p>Motion-heavy shopping platform with quick view modals and seamless checkout flow.</p>
+          <button class="open-modal-btn" data-project="kinetic">View Case Study →</button>
+        </div>
+      </div>
+
+      <div class="tilt-card gsap-reveal" data-category="app" data-tilt data-tilt-max="15" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
+        <div class="tilt-inner">
+          <span class="card-num">03 / Web App</span>
+          <h3>CYPHER — AI Dashboard</h3>
+          <p>High-density analytics interface with dark mode toggle, interactive charts, and live data feeds.</p>
+          <button class="open-modal-btn" data-project="cypher">View Case Study →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fiverr Gig Comparison Table -->
+  <section id="packages" class="packages-section">
+    <div class="section-tag gsap-reveal">FIVERR PACKAGES</div>
+    <h2 class="section-title gsap-reveal">Transparent Gig Pricing Structure</h2>
+
+    <div class="table-responsive gsap-reveal">
+      <table class="package-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Basic Package (<span class="currency-symbol">$</span>150)</th>
+            <th>Standard Package (<span class="currency-symbol">$</span>350)</th>
+            <th>Premium WebGL (<span class="currency-symbol">$</span>650+)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Number of Pages</td>
+            <td>1 Page Landing</td>
+            <td>Up to 5 Pages</td>
+            <td>Multi-Page / Complex</td>
+          </tr>
+          <tr>
+            <td>3D WebGL / Three.js</td>
+            <td>—</td>
+            <td>Basic Animation</td>
+            <td>Custom 3D / Shader Engine</td>
+          </tr>
+          <tr>
+            <td>Mobile Responsive</td>
+            <td>✓ Yes</td>
+            <td>✓ Yes</td>
+            <td>✓ Yes (Ultra-Optimized)</td>
+          </tr>
+          <tr>
+            <td>Delivery Time</td>
+            <td>3 Days</td>
+            <td>5-7 Days</td>
+            <td>10-14 Days</td>
+          </tr>
+          <tr>
+            <td>Source Code & Docs</td>
+            <td>✓ Yes</td>
+            <td>✓ Yes</td>
+            <td>✓ Full Commercial License</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Cost Estimator -->
+  <section id="pricing" class="pricing-section">
+    <div class="section-tag gsap-reveal">PROJECT ESTIMATOR</div>
+    <h2 class="section-title gsap-reveal">Calculate Your Project Investment</h2>
+
+    <div class="estimator-box gsap-reveal">
+      <div class="estimator-options">
+        <div class="estimator-group">
+          <label>Project Type</label>
+          <select id="estType">
+            <option value="300">Landing Page ($300)</option>
+            <option value="600" selected>Full Multi-Page Website ($600)</option>
+            <option value="1000">3D WebGL / Interactive Experience ($1000)</option>
+          </select>
+        </div>
+
+        <div class="estimator-group">
+          <label>Delivery Timeline</label>
+          <select id="estSpeed">
+            <option value="1">Standard (10-14 Days)</option>
+            <option value="1.25">Express (5-7 Days) (+25%)</option>
+            <option value="1.5">Rush (48-72 Hours) (+50%)</option>
+          </select>
+        </div>
+
+        <div class="estimator-group checkboxes">
+          <label>Add-ons</label>
+          <div class="checkbox-item">
+            <input type="checkbox" id="add3d" value="250">
+            <label for="add3d">Custom Three.js Animation (+$250)</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="addSeo" value="150">
+            <label for="addSeo">Advanced SEO & Speed Optimization (+$150)</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="addCms" value="200">
+            <label for="addCms">CMS / Dynamic Content Setup (+$200)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="estimator-summary">
+        <small>Estimated Budget</small>
+        <div class="price-display"><span id="totalPrice">$850</span></div>
+        <p>Final price confirmed after initial requirement discussion.</p>
+        <a href="#contact" class="btn-primary hover-glow" style="margin-top: 20px; text-align: center;">Claim This Estimate →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="contact-wrapper gsap-reveal">
+      <div class="contact-info">
+        <div class="section-tag">GET IN TOUCH</div>
+        <h2>Have a project in mind? Let's build something epic.</h2>
+        <p>Send details about your project scope, timeline, and requirements. Response time is usually within 2 hours.</p>
+        
+        <div class="direct-details">
+          <div><small>Email</small><p>hello@novastudio.dev</p></div>
+          <div><small>Fiverr Gig</small><p>fiverr.com/novastudio_dev</p></div>
+          <div><small>Location</small><p>Karachi, Pakistan (GMT+5)</p></div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" placeholder="john@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Service Required</label>
+          <select>
+            <option>Interactive WebGL / 3D Web</option>
+            <option>Frontend Web Development</option>
+            <option>Figma to HTML/CSS</option>
+            <option>Full Website Redesign</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Project Details</label>
+          <textarea rows="4" placeholder="Tell us about your project goals and requirements..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary full-width hover-glow">Send Project Inquiry →</button>
+        <div id="formMsg" class="form-msg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">NOVA<span>.</span> STUDIO</div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NOVA STUDIO. Built for High Performance Web.</span>
+      <span>Karachi, Pakistan</span>
+    </div>
+  </footer>
+
+  <!-- Case Study Popup Modal Container -->
+  <div class="modal-overlay" id="caseStudyModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModalBtn">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- External Libraries for Smooth Motion & Physics -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
